@@ -1,0 +1,21 @@
+name: Flathub Automerge
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  automerge:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+      - name: Install deps
+        run: pip install PyGithub
+      - name: Run
+        run: |
+          python automerge.py \
+            --token "${{ secrets.PERSONAL_TOKEN }}" \
+            --source-repo "${{ github.repository }}" \
+            --target-repo "flathub/com.artemchep.keyguard"
